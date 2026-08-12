@@ -1,0 +1,47 @@
+UnitSnap — Universal Unit Converter
+
+Convert any measurement instantly. Select text on any page — miles, dollars, Fahrenheit, cups, gigabytes — and get instant conversions in a beautiful tooltip. Open the side panel for a full converter with 11 categories and 100+ units.
+
+✨ KEY FEATURES
+
+📏 11 Conversion Categories — Length, Weight, Temperature, Volume, Area, Speed, Data Size, Time, Energy, Pressure, Cooking
+💱 Live Currency Conversion — 30+ currencies with real-time ECB rates
+🔍 Smart Text Detection — Select any measurement on any page for instant conversions
+📊 Side Panel Converter — Full-featured converter that stays open while you browse
+⚡ Quick Convert Bar — Type anything: "5 miles", "$100", "72°F", "2 cups"
+📋 Conversion History — Save and recall your most-used conversions
+🎨 Dark Mode — Automatic, light, or dark theme
+⌨️ Keyboard Shortcuts — Ctrl+Shift+U to toggle, Alt+U to convert selection
+🔒 Privacy First — All conversions happen locally on your device
+
+🌍 100+ UNITS ACROSS 11 CATEGORIES
+
+Length: km, miles, feet, meters, inches, yards, nautical miles, light years
+Weight: kg, lbs, oz, grams, stone, tons
+Temperature: °C, °F, K, °R
+Volume: liters, gallons, cups, tablespoons, teaspoons, fluid oz, mL
+Area: m², ft², acres, hectares, mi²
+Speed: mph, km/h, m/s, knots, Mach, speed of light
+Data: bytes, KB, MB, GB, TB, PB, bits
+Time: nanoseconds to years
+Energy: joules, calories, kWh, BTU, eV
+Pressure: pascal, bar, atm, psi, mmHg
+Cooking: cups, tbsp, tsp, sticks, pinches, dashes
+
+💱 LIVE CURRENCY
+
+30+ currencies with free, real-time rates from the European Central Bank via frankfurter.app. Auto-detects $, €, £, ¥, ₹ symbols and currency codes. Refreshes every 4 hours.
+
+🔒 PRIVACY
+
+• All unit conversions happen 100% on your device
+• Currency rates from free, open-source API (no tracking)
+• No personal data collected or transmitted
+• No accounts required
+• No ads, no paid tiers
+
+⌨️ SHORTCUTS
+
+Ctrl+Shift+U (⌘+Shift+U on Mac) — Toggle side panel
+Alt+U — Convert selected text
+Right-click → "Convert with UnitSnap"

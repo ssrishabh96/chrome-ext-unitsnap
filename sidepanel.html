@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UnitSnap</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <span class="header-icon">🔄</span>
+        <h1 class="header-title">UnitSnap</h1>
+      </div>
+      <div class="header-actions">
+        <button id="btn-history" class="icon-btn" title="Conversion history" aria-label="View conversion history">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+          </svg>
+        </button>
+        <button id="btn-settings" class="icon-btn" title="Settings" aria-label="Settings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Quick Convert Bar -->
+    <section class="quick-convert" aria-label="Quick convert">
+      <div class="quick-convert-input-row">
+        <input type="text" id="quick-input" class="quick-input" placeholder="Type a measurement, e.g. 5 miles, $100, 72°F..." autocomplete="off" aria-label="Enter measurement to convert">
+        <button id="btn-quick-convert" class="btn-primary btn-sm" aria-label="Convert">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/>
+          </svg>
+        </button>
+      </div>
+      <div id="quick-results" class="quick-results" aria-live="polite"></div>
+    </section>
+
+    <!-- Tabs -->
+    <nav class="tabs" role="tablist" aria-label="Converter sections">
+      <button class="tab active" role="tab" data-tab="converter" aria-selected="true" aria-controls="panel-converter">Converter</button>
+      <button class="tab" role="tab" data-tab="categories" aria-selected="false" aria-controls="panel-categories">Categories</button>
+      <button class="tab" role="tab" data-tab="history" aria-selected="false" aria-controls="panel-history">History</button>
+    </nav>
+
+    <!-- Converter Panel -->
+    <section id="panel-converter" class="panel active" role="tabpanel" aria-labelledby="tab-converter">
+      <div class="converter-card">
+        <div class="converter-category-selector">
+          <label for="category-select">Category</label>
+          <select id="category-select" class="select-input" aria-label="Select unit category">
+            <!-- Populated by JS -->
+          </select>
+        </div>
+
+        <div class="converter-row">
+          <div class="converter-field">
+            <label for="from-value">From</label>
+            <input type="number" id="from-value" class="num-input" placeholder="0" step="any" aria-label="Value to convert from">
+            <select id="from-unit" class="unit-select" aria-label="Source unit"></select>
+          </div>
+
+          <button id="btn-swap" class="swap-btn" title="Swap units" aria-label="Swap source and target units">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/>
+            </svg>
+          </button>
+
+          <div class="converter-field">
+            <label for="to-value">To</label>
+            <input type="text" id="to-value" class="num-input result-input" placeholder="—" readonly aria-label="Converted value" aria-live="polite">
+            <select id="to-unit" class="unit-select" aria-label="Target unit"></select>
+          </div>
+        </div>
+
+        <div class="converter-actions">
+          <button id="btn-copy-result" class="btn-secondary btn-sm" title="Copy result">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+            </svg>
+            Copy
+          </button>
+          <button id="btn-save-conversion" class="btn-secondary btn-sm" title="Save to history">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/>
+            </svg>
+            Save
+          </button>
+        </div>
+
+        <!-- All Conversions -->
+        <div id="all-conversions" class="all-conversions" aria-label="All unit conversions">
+          <h3 class="section-title">All Conversions</h3>
+          <div id="conversions-grid" class="conversions-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories Panel -->
+    <section id="panel-categories" class="panel" role="tabpanel" aria-labelledby="tab-categories" hidden>
+      <div id="categories-grid" class="categories-grid"></div>
+    </section>
+
+    <!-- History Panel -->
+    <section id="panel-history" class="panel" role="tabpanel" aria-labelledby="tab-history" hidden>
+      <div class="history-header">
+        <h3 class="section-title">Recent Conversions</h3>
+        <button id="btn-clear-history" class="btn-text btn-sm" aria-label="Clear all history">Clear All</button>
+      </div>
+      <div id="history-list" class="history-list" aria-live="polite">
+        <div class="empty-state">
+          <span class="empty-icon">📭</span>
+          <p>No conversions yet</p>
+          <p class="empty-hint">Your conversion history will appear here</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal" hidden aria-modal="true" role="dialog" aria-label="Settings">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Settings</h2>
+          <button id="btn-close-settings" class="icon-btn" aria-label="Close settings">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="setting-group">
+            <label class="setting-label">Theme</label>
+            <div class="setting-options">
+              <label class="radio-label">
+                <input type="radio" name="theme" value="auto" checked> System
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="theme" value="light"> Light
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="theme" value="dark"> Dark
+              </label>
+            </div>
+          </div>
+          <div class="setting-group">
+            <label class="setting-label">Decimal Places</label>
+            <select id="decimal-places" class="select-input">
+              <option value="2">2</option>
+              <option value="4" selected>4</option>
+              <option value="6">6</option>
+              <option value="8">8</option>
+              <option value="auto">Auto</option>
+            </select>
+          </div>
+          <div class="setting-group">
+            <label class="setting-label">Preferred Currencies</label>
+            <p class="setting-hint">Select currencies to show in quick convert</p>
+            <div id="currency-checkboxes" class="currency-grid"></div>
+          </div>
+          <div class="setting-group">
+            <label class="setting-label">Auto-detect on Selection</label>
+            <label class="toggle-label">
+              <input type="checkbox" id="auto-detect" checked>
+              <span class="toggle-text">Show conversion tooltip when selecting text on pages</span>
+            </label>
+          </div>
+          <div class="setting-group">
+            <button id="btn-refresh-rates" class="btn-secondary btn-sm">
+              🔄 Refresh Currency Rates
+            </button>
+            <span id="rates-status" class="rates-status"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast" role="alert" aria-live="assertive" hidden></div>
+  </div>
+
+  <script src="conversion-engine.js"></script>
+  <script src="engagement-tracker.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

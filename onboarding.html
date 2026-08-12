@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome to UnitSnap</title>
+  <link rel="stylesheet" href="onboarding.css">
+</head>
+<body>
+  <div class="onboarding">
+    <!-- Step 1: Welcome -->
+    <section class="step active" data-step="1">
+      <div class="step-content">
+        <div class="hero-icon">🔄</div>
+        <h1>Welcome to <span class="brand">UnitSnap</span></h1>
+        <p class="subtitle">The universal unit converter that lives in your browser. Convert anything — instantly.</p>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <span class="feature-icon">📏</span>
+            <span class="feature-text">Length, Weight, Volume</span>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon">🌡️</span>
+            <span class="feature-text">Temperature</span>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon">💱</span>
+            <span class="feature-text">Live Currencies</span>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon">💾</span>
+            <span class="feature-text">Data Sizes</span>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon">🍳</span>
+            <span class="feature-text">Cooking Units</span>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon">⚡</span>
+            <span class="feature-text">Energy & Pressure</span>
+          </div>
+        </div>
+        <button class="btn-primary" data-next="2">Get Started →</button>
+      </div>
+    </section>
+
+    <!-- Step 2: How It Works -->
+    <section class="step" data-step="2">
+      <div class="step-content">
+        <div class="hero-icon">✨</div>
+        <h2>How It Works</h2>
+        <div class="steps-list">
+          <div class="step-item">
+            <div class="step-number">1</div>
+            <div class="step-info">
+              <h3>Select any measurement</h3>
+              <p>Highlight text like "5 miles", "$100", or "72°F" on any webpage</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-number">2</div>
+            <div class="step-info">
+              <h3>See instant conversions</h3>
+              <p>A tooltip appears with the converted values — no clicks needed</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-number">3</div>
+            <div class="step-info">
+              <h3>Use the full converter</h3>
+              <p>Open the side panel for a powerful converter with 11 categories and 100+ units</p>
+            </div>
+          </div>
+        </div>
+        <button class="btn-primary" data-next="3">Next →</button>
+        <button class="btn-text" data-next="1">← Back</button>
+      </div>
+    </section>
+
+    <!-- Step 3: Permissions -->
+    <section class="step" data-step="3">
+      <div class="step-content">
+        <div class="hero-icon">🔒</div>
+        <h2>Your Privacy Matters</h2>
+        <div class="permission-list">
+          <div class="permission-item safe">
+            <span class="permission-icon">✅</span>
+            <div>
+              <strong>All conversions happen locally</strong>
+              <p>Length, weight, temperature, data sizes — all computed on your device</p>
+            </div>
+          </div>
+          <div class="permission-item safe">
+            <span class="permission-icon">✅</span>
+            <div>
+              <strong>Currency rates from frankfurter.app</strong>
+              <p>Free, open-source API. Only fetches exchange rates — no personal data sent</p>
+            </div>
+          </div>
+          <div class="permission-item safe">
+            <span class="permission-icon">✅</span>
+            <div>
+              <strong>No tracking, no analytics, no accounts</strong>
+              <p>Usage data stays in your browser's local storage only</p>
+            </div>
+          </div>
+        </div>
+        <button class="btn-primary" data-action="finish">Start Converting! 🚀</button>
+        <button class="btn-text" data-next="2">← Back</button>
+      </div>
+    </section>
+
+    <!-- Progress dots -->
+    <div class="progress-dots">
+      <span class="dot active" data-step="1"></span>
+      <span class="dot" data-step="2"></span>
+      <span class="dot" data-step="3"></span>
+    </div>
+  </div>
+
+  <script src="onboarding.js"></script>
+</body>
+</html>

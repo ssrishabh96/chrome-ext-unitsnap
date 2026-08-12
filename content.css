@@ -1,0 +1,138 @@
+/* ============================================================
+   UnitSnap — Content Script Styles
+   Tooltip styling for in-page conversion display.
+   ============================================================ */
+
+#unitsnap-tooltip {
+  position: absolute;
+  z-index: 2147483647;
+  display: none;
+  max-width: 320px;
+  min-width: 180px;
+  padding: 10px 14px;
+  background: #1A1D24;
+  color: #E8EAF0;
+  border-radius: 10px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.28), 0 2px 8px rgba(0, 0, 0, 0.16);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  pointer-events: auto;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+#unitsnap-tooltip.unitsnap-tooltip-visible {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Light mode override */
+@media (prefers-color-scheme: light) {
+  #unitsnap-tooltip {
+    background: #FFFFFF;
+    color: #1A1D24;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.06);
+  }
+
+  .unitsnap-tooltip-original {
+    color: #5C6370 !important;
+  }
+
+  .unitsnap-conversion {
+    background: #EFF6FF !important;
+    color: #1D4ED8 !important;
+  }
+
+  .unitsnap-tooltip-copy,
+  .unitsnap-tooltip-more {
+    color: #5C6370 !important;
+  }
+
+  .unitsnap-tooltip-copy:hover,
+  .unitsnap-tooltip-more:hover {
+    background: #F5F6F8 !important;
+    color: #1A1D24 !important;
+  }
+
+  .unitsnap-tooltip-footer {
+    border-top-color: #E2E5EA !important;
+  }
+}
+
+.unitsnap-tooltip-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.unitsnap-tooltip-icon {
+  font-size: 16px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.unitsnap-tooltip-original {
+  font-size: 12px;
+  color: #9CA3B4;
+  font-weight: 500;
+}
+
+.unitsnap-tooltip-conversions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.unitsnap-conversion {
+  display: inline-block;
+  padding: 3px 8px;
+  background: rgba(59, 130, 246, 0.15);
+  color: #60A5FA;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: 'Menlo', 'Consolas', monospace;
+  white-space: nowrap;
+}
+
+.unitsnap-tooltip-footer {
+  display: flex;
+  gap: 4px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.unitsnap-tooltip-copy,
+.unitsnap-tooltip-more {
+  flex: 1;
+  padding: 4px 8px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #9CA3B4;
+  font-size: 11px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 120ms ease;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.unitsnap-tooltip-copy:hover,
+.unitsnap-tooltip-more:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #E8EAF0;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  #unitsnap-tooltip {
+    transition: none;
+  }
+}
